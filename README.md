@@ -46,15 +46,37 @@ Sprint 4. API testing of **Urban Grocers**, a grocery delivery API, in Postman: 
 
 ➡️ [Project details](04-api-testing/README.md) · [Spreadsheet with every test case and bug report](https://docs.google.com/spreadsheets/d/1AIelYIYvlfqz0BGgRB3tkbC1-ZJSi9gmikdd0O0Wuzo/edit)
 
+## Database testing: Urban Grocers
+
+Sprint 6. Back to the product bundles of **Urban Grocers**: every request checked twice, in the Postman response and in the database, with SQL queries on SQLite dumps of the server.
+
+| | |
+|---|---|
+| Test cases executed | **13**, each one checked in the API and in the database |
+| Test cases failed | **7** in the API · **6** in the database |
+| Bugs reported | **7** (4 critical, 2 high, 1 low) |
+| Tables | `grocery_bundle_model`, `grocery_bundle_products`, `product_model` |
+
+**Highlighted bugs**
+
+- **UG-1-BUG-07 · Critical.** `"productId": "Twelve"` returns `500` but is saved, and a later valid request also returns `500` while its product is still added to the bundle.
+- **UG-1-BUG-01 · Critical.** An empty `productId` returns `500`, yet the empty value ends up stored in the bundle's `productsList`.
+- **UG-1-BUG-08 · High.** A `productId` that does not exist returns `200` and is saved in `productsList`, with no matching row in `grocery_bundle_products`.
+
+**Techniques:** SQL (`SELECT`, `WHERE`, `JOIN`, `LEFT JOIN`, `GROUP BY`, `COUNT(DISTINCT)`, `SUM`), a database check after every request, boundary value analysis, and separate API and database results for every test case.
+
+➡️ [Project details](06-database-testing/README.md) · [Spreadsheet (in Spanish) with every test case, SQL query and bug report](https://docs.google.com/spreadsheets/d/1Y1R15sklB_SQ0EOm_rhuBvbdPRjCx5ZqnBHN-_XHxwA/edit)
+
 ## Contents
 
 | Folder | Topic | Tools | Status |
 |---|---|---|---|
 | [01-03-urban-routes-manual-qa](01-03-urban-routes-manual-qa/) | Manual web QA: test cases, UI checklist and forms | Chrome DevTools, Google Sheets | ✅ Done |
 | [04-api-testing](04-api-testing/) | API testing: product bundles, delivery and shopping cart | Postman, Newman, Swagger, Google Sheets | ✅ Done |
+| [06-database-testing](06-database-testing/) | Database testing with SQL: product bundles | Postman, SQL, SQLite, Google Sheets | ✅ Done |
 | [templates](templates/) | Test case and bug report templates | Markdown | ✅ |
 
-**Coming next:** SQL, Python with Pytest, web automation with Selenium, mobile app testing with Android Studio and a final project. Each one will be added here when it's done.
+**Coming next:** Python with Pytest, web automation with Selenium, mobile app testing with Android Studio and a final project. Each one will be added here when it's done.
 
 ## Other projects
 
@@ -62,7 +84,7 @@ Sprint 4. API testing of **Urban Grocers**, a grocery delivery API, in Postman: 
 
 ## Tools
 
-Chrome DevTools · Postman · Newman · Swagger · Jira · Google Sheets · Git · Unreal Engine · Unity
+Chrome DevTools · Postman · Newman · Swagger · SQL · SQLite · Jira · Google Sheets · Git · Unreal Engine · Unity
 
 ## Languages
 

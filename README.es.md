@@ -46,15 +46,37 @@ Sprint 4. Pruebas de la API de **Urban Grocers**, un servicio de entrega de supe
 
 ➡️ [Detalle del proyecto](04-api-testing/README.es.md) · [Hoja en español con todos los casos y bug reports](https://docs.google.com/spreadsheets/d/1kRWOYJvxgWPB4ujRQ1uBt8FCqq0NPA9MpzRmX1OOvK0/edit)
 
+## Pruebas de base de datos: Urban Grocers
+
+Sprint 6. De vuelta a los paquetes de productos de **Urban Grocers**: cada petición revisada dos veces, en la respuesta de Postman y en la base de datos, con consultas SQL sobre dumps SQLite del servidor.
+
+| | |
+|---|---|
+| Casos ejecutados | **13**, cada uno revisado en la API y en la base de datos |
+| Casos fallidos | **7** en la API · **6** en la base de datos |
+| Bugs documentados | **7** (4 de gravedad crítica, 2 alta y 1 baja) |
+| Tablas | `grocery_bundle_model`, `grocery_bundle_products`, `product_model` |
+
+**Bugs destacados**
+
+- **UG-1-BUG-07 · Crítica.** `"productId": "Twelve"` responde `500` pero se guarda, y una petición válida posterior también responde `500` mientras su producto sí se agrega al paquete.
+- **UG-1-BUG-01 · Crítica.** Un `productId` vacío responde `500`, y aun así el valor vacío queda guardado en el `productsList` del paquete.
+- **UG-1-BUG-08 · Alta.** Un `productId` que no existe responde `200` y se guarda en `productsList`, sin fila correspondiente en `grocery_bundle_products`.
+
+**Técnicas:** SQL (`SELECT`, `WHERE`, `JOIN`, `LEFT JOIN`, `GROUP BY`, `COUNT(DISTINCT)`, `SUM`), revisión de la base de datos después de cada petición, análisis de valores límite y resultados separados de API y base de datos en cada caso.
+
+➡️ [Detalle del proyecto](06-database-testing/README.es.md) · [Hoja con todos los casos, consultas SQL y bug reports](https://docs.google.com/spreadsheets/d/1Y1R15sklB_SQ0EOm_rhuBvbdPRjCx5ZqnBHN-_XHxwA/edit)
+
 ## Contenido
 
 | Carpeta | Tema | Herramientas | Estado |
 |---|---|---|---|
 | [01-03-urban-routes-manual-qa](01-03-urban-routes-manual-qa/README.es.md) | QA manual web: casos de prueba, checklist de interfaz y formularios | Chrome DevTools, Google Sheets | ✅ Completo |
 | [04-api-testing](04-api-testing/README.es.md) | Pruebas de API: paquetes de productos, entregas y carrito | Postman, Newman, Swagger, Google Sheets | ✅ Completo |
+| [06-database-testing](06-database-testing/README.es.md) | Pruebas de base de datos con SQL: paquetes de productos | Postman, SQL, SQLite, Google Sheets | ✅ Completo |
 | [templates](templates/README.es.md) | Plantillas de caso de prueba y bug report | Markdown | ✅ |
 
-**Próximamente:** SQL, Python con Pytest, automatización web con Selenium, pruebas de aplicaciones móviles con Android Studio y un proyecto final. Cada uno se agregará aquí al completarlo.
+**Próximamente:** Python con Pytest, automatización web con Selenium, pruebas de aplicaciones móviles con Android Studio y un proyecto final. Cada uno se agregará aquí al completarlo.
 
 ## Otros proyectos
 
@@ -62,7 +84,7 @@ Sprint 4. Pruebas de la API de **Urban Grocers**, un servicio de entrega de supe
 
 ## Herramientas
 
-Chrome DevTools · Postman · Newman · Swagger · Jira · Google Sheets · Git · Unreal Engine · Unity
+Chrome DevTools · Postman · Newman · Swagger · SQL · SQLite · Jira · Google Sheets · Git · Unreal Engine · Unity
 
 ## Idiomas
 
